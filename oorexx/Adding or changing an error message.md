@@ -6,6 +6,32 @@ so that nobody needs an XSLT processor to build ooRexx. Two of the rules
 below come from that: the generated files must be regenerated and committed
 with every change to `rexxmsg.xml`, and they must never be edited by hand.
 
+## When you need a message of your own
+
+Every error that ooRexx itself raises must have its own message in
+`rexxmsg.xml`. That way it appears in the documentation (the error list in
+rexxref is generated from it), and it can be translated some day. The rules,
+as Rick McGuire gave them in
+[bug #2203](https://sourceforge.net/p/oorexx/bugs/2203/) (December 2026):
+
+- **The `.900` subcodes are not for ooRexx.** Every error code has a
+  "user defined" subcode, 900 (`40.900`, `88.900`, `93.900`, `98.900`...,
+  `Error_..._user_defined` in C++), whose text is just the string you pass.
+  These subcodes are reserved for users' programs. The interpreter must not
+  use them, either in C++ (`reportException(Error_Incorrect_method_user_defined,
+  ...)`) or in Rexx (`raise syntax 93.900 array(...)`).
+- **This covers everything that ships with ooRexx**, not only the C++ code:
+  the classes built into `rexx.img` (`CoreClasses.orx`, `CommandClasses.orx`,
+  ...) and the extensions and packages installed with it (sockets, json,
+  yaml, ooDialog, `winsystm.cls`, ...).
+- **If no existing message fits, add one.** And check in the regenerated
+  files with it (sections 2 and 3).
+- **Make messages as generic as possible**, so that one message covers more
+  than one situation: for example, one message for every way a condition
+  name can be wrong, with the name found as a substitution, rather than one
+  message per case. This is not always possible, but try it before adding
+  several messages that say almost the same thing.
+
 ## 1. Edit `rexxmsg.xml`
 
 A new message is a `SubMessage` under its `Message` (error code):
@@ -88,6 +114,8 @@ test commit.
 
 ## In short
 
+0. Never raise a `.900` error from ooRexx's own code: add a message, as
+   generic as you can make it.
 1. Edit `rexxmsg.xml`.
 2. Regenerate the nine files with Xalan.
 3. Commit `rexxmsg.xml`, the changed generated files and the code together in
