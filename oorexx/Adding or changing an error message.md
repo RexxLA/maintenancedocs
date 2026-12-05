@@ -6,6 +6,17 @@ so that nobody needs an XSLT processor to build ooRexx. Two of the rules
 below come from that: the generated files must be regenerated and committed
 with every change to `rexxmsg.xml`, and they must never be edited by hand.
 
+## If you work with an AI assistant
+
+There is a skill for this: [`oorexx-error-messages`](https://github.com/JosepMariaBlasco/rexx-skills/blob/main/oorexx-error-messages.md),
+in the [Rexx Skills](https://rexx.epbcn.com/skills/) collection. A skill is
+a set of instructions that an AI assistant (Claude, for example) reads when
+the task calls for it. This one follows this guide and adds what the guide
+leaves out: how to look for an existing message before adding one, how to
+raise it from C++, the native API and Rexx, why changing an error code is a
+change of contract, what to watch in the tests, and some practical traps.
+Give it to your assistant, or read it yourself: it is plain Markdown.
+
 ## When you need a message of your own
 
 Every error that ooRexx itself raises must have its own message in
