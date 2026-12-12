@@ -107,7 +107,9 @@ change it:
   The release turns these marks into nothing.
 - `<xref linkend="id"/>` links to another section; it prints that section's
   title. For words in the text, use `<methodname>`, `<literal>` (values),
-  `<parameter>` (arguments) and `<programlisting>` (examples).
+  `<parameter>` (arguments) and `<programlisting>` (examples). An example
+  in Rexx is `<programlisting language="rexx">`: the highlighted build (below)
+  colours only those.
 
 ### 3.3 The link in the class's method table
 
@@ -153,8 +155,12 @@ page, `mthDateTimeExample.html`. For the PDF:
 rexx doc2pdf rexxref
 ```
 
-It goes to `pdf_files`. It takes longer and needs Java; if FOP runs out of
-memory, `set fop_opts=-Xmx2048M` first.
+It goes to `pdf_files`. It takes longer and needs Java.
+
+`doc2HTML` and `doc2pdf` make the book without syntax highlighting, which is
+all a check needs: what you commit is the same either way. `hldoc2HTML` and
+`hldoc2pdf` make it with the Rexx examples highlighted; they need the Rexx
+Parser, which comes with ooRexx 5.3.0.
 
 ### A quick check
 
